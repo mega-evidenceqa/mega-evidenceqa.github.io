@@ -122,7 +122,8 @@ strong{font-weight:700}
 .visit-metrics>div{min-width:0}
 .visit-metrics dt{font-size:9px;color:#817a8e;white-space:nowrap}
 .visit-metrics dd{margin:3px 0 0;font-size:20px;font-weight:600;line-height:1.4;color:#5541a7;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.visit-stats .stats-status{font-size:9px;line-height:1.6;color:#91899d;margin-top:9px;min-height:15px}
+.visit-stats .stats-status{font-size:10px;line-height:1.55;color:#6f667a;margin-top:8px}
+.stats-status a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .stats-info{font-size:9px;color:#81778f}
 .stats-map-link{display:block;width:fit-content;margin:7px auto 1px;font-size:10px;font-weight:500;color:var(--blue)}
 .rail-traffic{display:none}
@@ -131,7 +132,6 @@ strong{font-weight:700}
 .traffic-note summary{width:fit-content;margin:auto;cursor:pointer;text-underline-offset:3px}
 .traffic-note summary:hover{text-decoration:underline}
 .traffic-note p{text-align:left;margin-top:9px}
-html:not(.stats-ready) .stats-status{visibility:hidden}
 .visitor-geography{max-width:740px;margin:66px auto 0;padding-top:28px;border-top:1px solid var(--line);text-align:center;scroll-margin-top:12px}
 .visitor-geography h2{font-size:23px;font-weight:600;letter-spacing:-.025em;color:#302d42;margin:0 0 7px}
 .visitor-map-intro{font-size:13px;color:var(--muted);line-height:1.7}

@@ -23,9 +23,9 @@
   <link rel="apple-touch-icon" href="assets/mega-icon-v6.png?v=6">
   <link rel="preload" href="assets/fonts/noto-sans-400.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/noto-sans-600.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="site.js?v=6" defer></script>
-  <script src="visitor-stats.js?v=8" defer></script>
+  <script src="visitor-stats.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,10 +67,10 @@
       <section class="visit-stats rail-traffic" aria-label="Website traffic">
         <p class="stats-heading">Traffic</p>
         <dl class="visit-metrics">
-          <div><dt>Page views</dt><dd data-visit-count="page_pv">—</dd></div>
-          <div><dt>Visitors (UV)</dt><dd data-visit-count="site_uv">—</dd></div>
+          <div><dt>Page views</dt><dd data-visit-count="views">128</dd></div>
+          <div><dt>Visitors</dt><dd data-visit-count="visitors">99</dd></div>
         </dl>
-        <p class="stats-status" data-visit-status role="status">Loading statistics…</p>
+        <p class="stats-status">As of <time data-traffic-date datetime="2026-12-07">7 Dec 2026</time><br><a href="https://s05.flagcounter.com/more30/gaYU/" target="_blank" rel="noopener noreferrer">Source: Flag Counter</a></p>
         <a class="stats-map-link" href="#visitors">Visitor map <span aria-hidden="true">↓</span></a>
         <a class="stats-info" href="#traffic-note">About these counts</a>
       </section>
@@ -128,26 +128,25 @@
           </a>
           <p id="visitor-map-status" class="visitor-map-status" role="status">The visitor map requires JavaScript.</p>
         </div>
-        <figcaption><a href="https://info.flagcounter.com/gaYU" target="_blank" rel="noopener noreferrer">Country &amp; region breakdown <span aria-hidden="true">↗</span></a><span>IP-based estimates · independent of the PV/UV counter</span></figcaption>
+        <figcaption><a href="https://info.flagcounter.com/gaYU" target="_blank" rel="noopener noreferrer">Country &amp; region breakdown <span aria-hidden="true">↗</span></a><span>Map and traffic totals from Flag Counter</span></figcaption>
       </figure>
     </section>
     <footer class="site-footer">
       <section class="visit-stats footer-traffic" aria-label="Website traffic">
         <p class="stats-heading">Traffic</p>
         <dl class="visit-metrics">
-          <div><dt>Page views</dt><dd data-visit-count="page_pv">—</dd></div>
-          <div><dt>Visitors (UV)</dt><dd data-visit-count="site_uv">—</dd></div>
+          <div><dt>Page views</dt><dd data-visit-count="views">128</dd></div>
+          <div><dt>Visitors</dt><dd data-visit-count="visitors">99</dd></div>
         </dl>
-        <p class="stats-status" data-visit-status role="status">Loading statistics…</p>
+        <p class="stats-status">As of <time data-traffic-date datetime="2026-12-07">7 Dec 2026</time><br><a href="https://s05.flagcounter.com/more30/gaYU/" target="_blank" rel="noopener noreferrer">Source: Flag Counter</a></p>
       </section>
-      <noscript><p>Visitor statistics require JavaScript.</p></noscript>
       <p>MEGA · NeurIPS 2026 · HKUST(GZ) &amp; HKUST</p>
       <p>Presentation inspired by <a href="https://ephemeral182.github.io/GenEvolve/" target="_blank" rel="noopener noreferrer">GenEvolve</a> and <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a>. Independently designed and implemented.</p>
       <details id="traffic-note" class="traffic-note">
         <summary>About visitor statistics &amp; privacy</summary>
-        <p>Counts start on 19 October 2026. Page views count homepage loads; Visitors (UV) is an approximate, IP-and-browser-based deduplicated count, not an exact unique-IP or people count. Shared networks, different browsers, privacy tools and automated visits can affect these totals.</p>
-        <p>Counting uses the public <a href="https://github.com/soxft/busuanzi/wiki/usage" target="_blank" rel="noopener noreferrer">Busuanzi service</a>. It receives your IP address, browser information and this site's canonical homepage URL. A signed visitor ID is stored in your browser to reduce duplicate visitor counts. URL queries and fragments are not sent by our counter; raw IP addresses are not displayed on this page. Do Not Track and Global Privacy Control are respected. The free service provides no uptime or data-retention guarantee.</p>
-        <p>The country map was added on 21 October 2026 using <a href="https://flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">Flag Counter</a>. Its image receives your IP and browser information to estimate a country or region; our embed sends no referring URL and loads no third-party JavaScript. Only aggregate country/region information is displayed, not raw IPs or exact locations. VPNs and network routing can affect the detected origin. The map uses a separate count, includes initial setup/verification visits, and cannot reconstruct earlier homepage visits. The free image may update about five minutes later than the linked statistics page. The provider's separate statistics website may show advertising and use cookies; the embedded map itself does not use cookies. Privacy signals and <code>?stats=off</code> disable both statistics services on this page.</p>
+        <p>The two totals are refreshed daily from our map’s <a href="https://s05.flagcounter.com/more30/gaYU/" target="_blank" rel="noopener noreferrer">public traffic report</a>. If the report is unavailable, the last verified totals and their date stay visible. Reading these numbers does not contact the counter.</p>
+        <p><strong>Page views</strong> count loads of the map on this site. <strong>Visitors</strong> use the provider’s 24-hour repeat-visit window, not a lifetime count of distinct people. The map was added on 21 October 2026; totals include setup visits and exclude visits that never loaded the map. We do not add counts from our former provider.</p>
+        <p>The live map sends your IP and browser information to <a href="https://flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">Flag Counter</a> to estimate your country or region, without sending the referring URL. No raw IPs are displayed. Do Not Track, Global Privacy Control and <code>?stats=off</code> prevent loading the map and recording this visit. The published totals remain visible.</p>
       </details>
     </footer>
   </main>

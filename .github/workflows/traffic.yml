@@ -1,0 +1,50 @@
+name: Refresh visitor totals
+
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/traffic.yml'
+      - '.github/scripts/*traffic*.py'
+
+permissions: {}
+concurrency:
+  group: publish-traffic-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'mega-evidenceqa/mega-evidenceqa.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Check parser and retention of verified counts
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_refresh_traffic.py'
+      - name: Refresh from the public history report
+        run: python3 -B .github/scripts/refresh_traffic.py
+      - name: Save verified totals
+        id: save
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- index.html
+            git commit -m 'Refresh verified visitor totals'
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      # A push made with GITHUB_TOKEN does not itself start a branch Pages build.
+      - name: Publish the updated page
+        if: steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

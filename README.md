@@ -12,7 +12,7 @@ MEGA retrieves a broad candidate pool, estimates evidence utility using hidden-s
 
 ## Website
 
-Buildless HTML, CSS, and JavaScript. No npm install, API keys, or external UI dependencies. Best-effort traffic counting uses the public Busuanzi API, with a separate Flag Counter image for country/region origins; no third-party JavaScript is executed.
+Buildless HTML, CSS, and JavaScript. No npm install, API keys, or external UI dependencies. A single Flag Counter map records traffic; its public totals are published as dated text, with no third-party JavaScript.
 
 - Responsive desktop/mobile layout.
 - A large evolution-stone-inspired MEGA hero wordmark, restrained violet accents, and locally hosted Noto Sans; explicit author affiliations and unchanged blue/gold institution marks.
@@ -38,7 +38,7 @@ Then open `http://localhost:8765/`.
 
 ## Publishing
 
-The site is published at **https://mega-evidenceqa.github.io/** from the project organization repository [mega-evidenceqa/mega-evidenceqa.github.io](https://github.com/mega-evidenceqa/mega-evidenceqa.github.io). In **Settings → Pages**, the source is **Deploy from a branch → main / (root)**. No custom workflow is required for these static files. Push changes to `main` to trigger the next deployment.
+The site is published at **https://mega-evidenceqa.github.io/** from the project organization repository [mega-evidenceqa/mega-evidenceqa.github.io](https://github.com/mega-evidenceqa/mega-evidenceqa.github.io). In **Settings → Pages**, the source is **Deploy from a branch → main / (root)**. A regular push to `main` deploys the static files; the traffic workflow only maintains the dated counts.
 
 The existing personal website repository is not modified.
 
@@ -50,7 +50,8 @@ If a different URL is used, update `og:url`, `og:image`, and the canonical link 
 | --- | --- |
 | `index.html` | Authors, paper links, venue, narrative, resource availability |
 | `site.js` | Main-table values and model tabs |
-| `visitor-stats.js` | PV/UV counting, visitor-map loading, privacy signals, production-host restriction |
+| `visitor-stats.js` | Visitor-map loading, privacy signals and production-host restriction |
+| `.github/scripts/refresh_traffic.py` | Refresh both HTML traffic panels from the existing counter’s public history |
 | `results.csv` | Downloadable version of the same results |
 | `citation.bib` | Paper citation |
 | `styles.css` | Colors, spacing, mobile layout |
@@ -60,13 +61,10 @@ Code and Data buttons lead to [mega-evidenceqa/MEGA](https://github.com/mega-evi
 
 ## Visitor statistics
 
-- **Page views (PV):** recorded homepage loads. One POST per document load updates both desktop and mobile displays; navigating anchors or model tabs does not send more requests.
-- **Visitors (UV):** an approximate deduplicated visitor count, initially based on IP + User-Agent, with a signed browser identity retained in local storage. It is not an exact independent-IP or people count. The provider uses HyperLogLog for UV aggregation.
-- The free public [Busuanzi deployment](https://busuanzi.9420.ltd/) and its [documented API/identification scheme](https://github.com/soxft/busuanzi/wiki/usage) are used. The API endpoint `https://bsz.iirose.cn/api` was verified from the provider's current published script on 19 October 2026. Counts begin at deployment; visits before installation cannot be reconstructed. Blocking/privacy tools, bots, shared networks and provider availability can affect the result. There is no SLA, data ownership dashboard, or guaranteed retention on this public service.
-- Only `https://mega-evidenceqa.github.io` counts visits. Local previews/forks never contact the service. Use `?stats=off` for production QA without counting, and `&stats=off` if another query is already present. Do Not Track and Global Privacy Control suppress all counter requests.
-- The third party necessarily receives the connection IP and browser User-Agent. The custom `x-bsz-referer` header always contains only `https://mega-evidenceqa.github.io/`, never query strings or fragments. No raw IP is displayed publicly, no medical/demo data is sent, no third-party script is loaded, and no cookies are sent with the API request. A signed visitor identity is stored as `mega-visitor-id` in local storage when available.
-- Failure/timeout leaves an em dash and an unavailable message, never a fabricated zero. No automatic retry is made, since a timed-out request might already have counted.
-- A private raw-IP/geographic dashboard or exact independent-IP totals would require a separately configured analytics backend; this public aggregate counter does not provide one.
+- Both totals come from the lifetime summary in the [Flag Counter history report](https://s05.flagcounter.com/more30/gaYU/). Page views are map loads; visitors use the provider’s repeat-visit window, not a count of distinct people. The old Busuanzi series is not added to either total; the site no longer contacts that service or uses its browser identifier.
+- The numbers, the UTC verification date and the source link are in the HTML in both responsive layouts. A first-time visitor can read them even with JavaScript disabled, tracking blocked or the provider down. Visiting the homepage with `?stats=off` is safe for QA; local previews, Do Not Track and Global Privacy Control also suppress the map request.
+- The **Refresh visitor totals** workflow checks the read-only history report once per day (02:37 UTC) and can be run manually from Actions. It writes only the two aggregate counts and verification date, never loads a counter image and uses no personal credentials. Failed fetches, unrecognized reports or decreases leave the last published snapshot and its original date untouched. For a manual local refresh: `python3 -B .github/scripts/refresh_traffic.py`.
+- Pages remains on **main / (root)**. The workflow explicitly requests a Pages rebuild after its own update, since a push made with the default Actions token does not trigger branch-based Pages publishing by itself.
 
 ### Country and region visitor map
 
@@ -74,7 +72,7 @@ The map added on 21 October 2026 is the original live [Flag Counter](https://fla
 
 - Only the production domain loads the image, once per document load, with `referrerpolicy="no-referrer"`; local previews, `?stats=off`, Do Not Track and Global Privacy Control make no map request. No extra analytics script, geolocation prompt, GPS coordinate or raw-IP display is added.
 - The image loads eagerly (at low priority) so visits are not limited to people who reach the footer. Anchor clicks, tab changes and viewport changes do not reload it. A failed/12-second timed-out load shows an unavailable message and leaves the breakdown link usable, without a fake map, broken-image indicator, or automatic retry.
-- According to the provider's [FAQ](https://flagcounter.com/faq.html), the default repeat-visitor window is 24 hours and the free embedded image can lag the linked statistics page by roughly five minutes. These country counts are separate from Busuanzi's PV/UV and must not be expected to match exactly. IP geolocation can be affected by VPNs, shared networks and routing. Historical homepage origins cannot be reconstructed.
+- According to the provider's [FAQ](https://flagcounter.com/faq.html), the default repeat-visitor window is 24 hours and the free embedded image can lag the linked statistics page by roughly five minutes. The map and the daily traffic snapshot use the same counter but refresh at different times. IP geolocation can be affected by VPNs, shared networks and routing. Historical homepage origins cannot be reconstructed.
 - According to the provider's [privacy policy](https://flagcounter.com/privacy.html), its free image tallies aggregate countries/regions, uses no cookies, and does not expose raw IPs or precise visitor locations. The provider necessarily receives IP/browser connection data; the project's embed suppresses the referring URL. Clicking through to the provider's statistics website may encounter advertising and cookies. Retain its original image, attribution and statistics link; do not proxy, crop or hide the branding.
 - The free provider may remove counters with no new visitor for over 30 days and offers no guaranteed retention. An email was not submitted, so no private management login was created; a different owner-managed solution would need separate setup if required later.
 
